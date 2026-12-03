@@ -1,0 +1,17 @@
+# COMP 341 restaurant site. App: /srv/apps/341.calebmayaka.com (container "comp341").
+# Installed at /srv/proxy/sites/341.calebmayaka.com.caddy (source: deploy/vps/ in the repo).
+# Static files are served by WhiteNoise inside the app, so everything goes to Django.
+341.calebmayaka.com {
+	encode zstd gzip
+
+	handle {
+		reverse_proxy comp341:8000
+	}
+
+	log {
+		output file /data/logs/341.calebmayaka.com.log {
+			roll_size 10mb
+			roll_keep 5
+		}
+	}
+}
