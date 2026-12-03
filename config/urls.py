@@ -18,8 +18,11 @@ from django.contrib import admin
 from django.urls import path
 from django.views.generic import TemplateView
 
+from core.views import healthz
+
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('healthz', healthz, name='healthz'),
     # Serves the static restaurant site. Backend wiring comes later.
     path('', TemplateView.as_view(template_name='index.html'), name='index'),
     # SEO endpoints (served at site root, where crawlers expect them).

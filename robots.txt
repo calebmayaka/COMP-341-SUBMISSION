@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://431.calebmayaka.com/sitemap.xml
+Sitemap: https://341.calebmayaka.com/sitemap.xml

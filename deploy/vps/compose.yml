@@ -1,0 +1,21 @@
+# 341.calebmayaka.com on the VPS. Lives at /srv/apps/341.calebmayaka.com/compose.yml
+# (copied from deploy/vps/ in the repo; the repo itself is cloned to ./src).
+services:
+  app:
+    build:
+      context: ./src
+    image: comp341:latest
+    container_name: comp341
+    restart: unless-stopped
+    env_file: .env                    # DJANGO_SECRET_KEY + DB_* (DB_HOST=postgres, the shared container)
+    networks: [web, db]
+    mem_limit: 256m
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "5" }
+
+networks:
+  web:
+    external: true
+  db:
+    external: true
